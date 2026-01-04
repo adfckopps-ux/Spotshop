@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPOTTSHOP | Streetwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; }
+        .menu-overlay { transition: transform 0.4s cubic-bezier(0.77,0,0.175,1); }
+    </style>
+</head>
+<body>
+
+    <nav class="flex justify-between items-center p-6 fixed top-0 w-full z-50 bg-black/50 backdrop-blur-md">
+        <h1 class="text-2xl font-black tracking-tighter">SPOTTSHOP</h1>
+        <button onclick="toggleMenu()" class="text-3xl hover:opacity-50 transition">•••</button>
+    </nav>
+
+    <div id="menu" class="menu-overlay fixed inset-0 bg-zinc-900 z-40 translate-x-full flex flex-col justify-center p-12">
+        <button onclick="toggleMenu()" class="absolute top-6 right-6 text-xl">CLOSE</button>
+        <ul class="space-y-8">
+            <li><a href="#" onclick="showCategory('jeans')" class="text-5xl font-black hover:italic transition">BAGGY JEANS</a></li>
+            <li><a href="#" class="text-5xl font-black opacity-30 cursor-not-allowed">JACKETS <span class="text-sm italic">SOON</span></a></li>
+            <li><a href="#" class="text-5xl font-black opacity-30 cursor-not-allowed">HOODIES <span class="text-sm italic">SOON</span></a></li>
+        </ul>
+    </div>
+
+    <main class="pt-32 p-6">
+        <div id="hero-text" class="text-center py-20">
+            <h2 class="text-64xl font-black text-zinc-800">ESSENTIALS</h2>
+            <p class="text-zinc-500">Tap the menu to explore the drop.</p>
+        </div>
+
+        <div id="jeans-category" class="hidden animate-fade-in">
+            <div class="flex justify-between items-end border-b border-zinc-800 pb-4 mb-8">
+                <div>
+                    <span class="bg-green-500 text-black px-2 py-1 text-xs font-bold mr-2">IN STOCK</span>
+                    <h2 class="text-4xl font-black mt-2">BAGGY JEANS</h2>
+                </div>
+                <p class="text-zinc-400 font-bold uppercase tracking-widest">New Drop</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-zinc-900 aspect-[3/4] flex items-center justify-center group relative overflow-hidden">
+                    <p class="text-zinc-700 group-hover:text-white transition">PRODUCT IMAGE 01</p>
+                    <div class="absolute bottom-4 left-4">$85.00</div>
+                </div>
+                <div class="bg-zinc-900 aspect-[3/4] flex items-center justify-center group relative overflow-hidden">
+                    <p class="text-zinc-700 group-hover:text-white transition">PRODUCT IMAGE 02</p>
+                    <div class="absolute bottom-4 left-4">$85.00</div>
+                </div>
+            </div>
+
+            <div class="mt-20 opacity-50">
+                <p class="text-xs tracking-[0.3em] mb-4">OTHER CATEGORIES</p>
+                <div class="border-t border-zinc-800 py-4 flex justify-between">
+                    <span>JACKETS</span>
+                    <span>COMING SOON</span>
+                </div>
+                <div class="border-t border-zinc-800 py-4 flex justify-between">
+                    <span>HOODIES</span>
+                    <span>COMING SOON</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        function showCategory(cat) {
+            if(cat === 'jeans') {
+                document.getElementById('hero-text').classList.add('hidden');
+                document.getElementById('jeans-category').classList.remove('hidden');
+                toggleMenu(); // Close menu after selection
+            }
+        }
+    </script>
+</body>
+</html>
